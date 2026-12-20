@@ -13,7 +13,7 @@ repositories {
 }
 
 shadowJar {
-    archiveFileName = "spark-${project.pluginVersion}-velocity.jar"
+    archiveFileName = "GreveCore-Profiler-${project.pluginVersion}-velocity.jar"
 
     dependencies {
         exclude(dependency('net.kyori:^(?!adventure-text-feature-pagination).+$'))

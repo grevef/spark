@@ -81,9 +81,12 @@ subprojects {
 }
 
 def determinePatchVersion() {
-    def tagInfo = providers.exec {
+    // GreveCore-Profiler: a fork without tags would fail the build here, so fall back to patch 0.
+    def result = providers.exec {
         commandLine 'git', 'describe', '--tags'
-    }.standardOutput.asText.get().trim()
+        ignoreExitValue = true
+    }
+    def tagInfo = result.result.get().exitValue == 0 ? result.standardOutput.asText.get().trim() : ''
 
     return tagInfo.contains('-') ? tagInfo.split('-')[1] : 0
 }

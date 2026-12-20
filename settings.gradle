@@ -22,17 +22,28 @@ plugins {
 }
 
 rootProject.name = 'spark'
-include (
-        'spark-api',
-        'spark-bukkit',
-        'spark-bungeecord',
-        'spark-common',
-        'spark-fabric',
-        'spark-forge',
-        'spark-minecraft',
-        'spark-neoforge',
-        'spark-paper',
-        'spark-sponge',
-        'spark-standalone-agent',
-        'spark-velocity',
-)
+// GreveCore-Profiler: `gradlew -PgreveCore ...` builds only what the CoreCraft network runs (Paper + Velocity),
+// so the mod platforms (Fabric/Forge/NeoForge download whole Minecraft clients) are left out.
+if (providers.gradleProperty('greveCore').isPresent()) {
+    include (
+            'spark-api',
+            'spark-bukkit',
+            'spark-common',
+            'spark-velocity',
+    )
+} else {
+    include (
+            'spark-api',
+            'spark-bukkit',
+            'spark-bungeecord',
+            'spark-common',
+            'spark-fabric',
+            'spark-forge',
+            'spark-minecraft',
+            'spark-neoforge',
+            'spark-paper',
+            'spark-sponge',
+            'spark-standalone-agent',
+            'spark-velocity',
+    )
+}

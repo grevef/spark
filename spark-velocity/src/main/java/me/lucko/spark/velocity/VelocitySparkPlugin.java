@@ -45,11 +45,11 @@ import java.util.logging.Level;
 import java.util.stream.Stream;
 
 @Plugin(
-        id = "spark",
-        name = "spark",
+        id = "grevecore-profiler",
+        name = "GreveCore-Profiler",
         version = SparkBuildInfo.VERSION,
         description = SparkBuildInfo.DESCRIPTION,
-        authors = {"Luck"}
+        authors = {"Luck", "GreveMC"}
 )
 public class VelocitySparkPlugin implements SparkPlugin, SimpleCommand {
 
@@ -70,7 +70,7 @@ public class VelocitySparkPlugin implements SparkPlugin, SimpleCommand {
     public void onEnable(ProxyInitializeEvent e) {
         this.platform = new SparkPlatform(this);
         this.platform.enable();
-        this.proxy.getCommandManager().register("sparkv", this, "sparkvelocity");
+        this.proxy.getCommandManager().register("sparkv", this, "sparkvelocity", "profilerv");
     }
 
     @Subscribe(order = PostOrder.LAST)

@@ -206,13 +206,13 @@ public class CommandManager implements AutoCloseable {
         List<Command> commands = getAvailableCommands(sender);
 
         if (commands.isEmpty()) {
-            resp.replyPrefixed(text("You do not have permission to use this command.", RED));
+            resp.replyPrefixed(text("Du har ikke tilgang til denne kommandoen.", RED));
             return;
         }
 
         if (args.length == 0) {
             resp.replyPrefixed(text()
-                    .append(text("spark", WHITE))
+                    .append(text("GreveCore-Profiler", WHITE))
                     .append(space())
                     .append(text("v" + this.platform.getPlugin().getVersion(), GRAY))
                     .build()

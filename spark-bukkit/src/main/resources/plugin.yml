@@ -1,7 +1,7 @@
-name: spark
+name: GreveCore-Profiler
 version: ${pluginVersion}
 description: ${pluginDescription}
-author: Luck
+authors: [Luck, GreveMC]  # GreveCore-Profiler = CoreCraft's build of spark (GPLv3), https://github.com/grevef/spark
 website: https://spark.lucko.me/
 main: me.lucko.spark.bukkit.BukkitSparkPlugin
 
@@ -14,4 +14,5 @@ softdepend: [PlaceholderAPI, MVdWPlaceholderAPI]
 
 commands:
   spark:
-    description: Main plugin command
+    description: GreveCore-Profiler (spark)
+    aliases: [profiler]
